@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
   itemName: Pupuk Kandang
   category: 2
-  icon: {fileID: 0}
-  merah: 0
+  icon: {fileID: -1317525682726053074, guid: 7356d65ab275df642bedf769398e0bc0, type: 3}
+  merah: 3
   kuning: 1
-  hijau: 4
+  hijau: 0

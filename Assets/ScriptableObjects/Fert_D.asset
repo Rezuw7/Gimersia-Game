@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
   itemName: Mulsa Jerami
   category: 2
-  icon: {fileID: 0}
+  icon: {fileID: 277087225524478319, guid: b0e59b994ae9251469d79bbe735965df, type: 3}
   merah: 0
-  kuning: 1
-  hijau: 4
+  kuning: 2
+  hijau: 2

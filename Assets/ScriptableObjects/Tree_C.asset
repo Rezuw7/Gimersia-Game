@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
   itemName: Sengon
   category: 0
-  icon: {fileID: 0}
+  icon: {fileID: -6286354813184079221, guid: f60715941cac1c5418d28763bbf2f1a2, type: 3}
   merah: 0
   kuning: 0
   hijau: 0

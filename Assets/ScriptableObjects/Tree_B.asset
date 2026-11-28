@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
   itemName: Lamtoro
   category: 0
-  icon: {fileID: 0}
+  icon: {fileID: 7334785992891037975, guid: fc5e92b2e1dcd314ca8ab1e3a151420c, type: 3}
   merah: 0
   kuning: 0
   hijau: 0

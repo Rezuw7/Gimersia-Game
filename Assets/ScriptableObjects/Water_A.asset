@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
   itemName: Air Sumur
   category: 1
-  icon: {fileID: 0}
-  merah: 2
-  kuning: 1
-  hijau: 0
+  icon: {fileID: 4929965886151556166, guid: b1ecd22ffa2e083438d22f8ee4f92be2, type: 3}
+  merah: 0
+  kuning: 0
+  hijau: 2

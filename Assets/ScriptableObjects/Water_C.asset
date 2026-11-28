@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
   itemName: Air Leri
   category: 1
-  icon: {fileID: 0}
-  merah: 0
-  kuning: 1
-  hijau: 2
+  icon: {fileID: 8727315240045121664, guid: c10fc4529a962ec40b1103bf84537a6b, type: 3}
+  merah: 1
+  kuning: 2
+  hijau: 1

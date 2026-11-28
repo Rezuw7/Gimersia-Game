@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 864480dd49993354caf33e3526263b36, type: 3}
   m_Name: Tree_A
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
-  itemName: Bambu Petung
+  itemName: Bambu
   category: 0
-  icon: {fileID: 0}
+  icon: {fileID: 2595955857357477030, guid: 43051612d5bd28445bf58440e83fe332, type: 3}
   merah: 0
   kuning: 0
   hijau: 0

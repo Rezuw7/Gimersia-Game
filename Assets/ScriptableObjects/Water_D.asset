@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
   itemName: Air Kompos
   category: 1
-  icon: {fileID: 0}
-  merah: 0
-  kuning: 1
+  icon: {fileID: 3087953441705242145, guid: 5d65530fa2060174286442e0ea3f1f9f, type: 3}
+  merah: 2
+  kuning: -1
   hijau: 2

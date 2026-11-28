@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
   itemName: Kelor
   category: 0
-  icon: {fileID: 0}
+  icon: {fileID: -4354597462821930307, guid: 87d466e40d6c0bf4eac1e12314aa95df, type: 3}
   merah: 0
   kuning: 0
   hijau: 0
