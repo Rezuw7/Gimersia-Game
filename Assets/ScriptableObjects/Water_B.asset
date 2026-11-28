@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
   itemName: Air Hujan
   category: 1
-  icon: {fileID: 0}
+  icon: {fileID: -4927432098015246466, guid: 3adb5949d158e4b419865191382722b2, type: 3}
   merah: 0
   kuning: 1
   hijau: 2

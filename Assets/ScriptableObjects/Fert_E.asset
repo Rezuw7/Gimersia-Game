@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
   itemName: Serabut Kelapa
   category: 2
-  icon: {fileID: 0}
-  merah: 0
+  icon: {fileID: -4708040250024729946, guid: fa028d024284b9f498caccad4d2d55d4, type: 3}
+  merah: -1
   kuning: 1
-  hijau: 4
+  hijau: 3

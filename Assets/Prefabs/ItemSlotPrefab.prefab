@@ -40,7 +40,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 400, y: 85}
+  m_SizeDelta: {x: 400, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4269768730900812488
 CanvasRenderer:
@@ -70,8 +70,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -79,7 +79,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 0.3
 --- !u!114 &6104317956024009498
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142,10 +142,9 @@ MonoBehaviour:
   circleIcon: {fileID: 6724421497018026383}
   nameText: {fileID: 2631126114760344090}
   statPipPrefab: {fileID: 6868055830363350731, guid: c0ce374707d4b1d4db71f83d438f2d22, type: 3}
-  normalCardColor: {r: 0.85, g: 0.85, b: 0.85, a: 0.11764706}
+  normalCardColor: {r: 0.85, g: 0.85, b: 0.85, a: 0.4509804}
+  hoverCardColor: {r: 0.75, g: 0.72, b: 0.65, a: 0.35}
   selectedCardColor: {r: 0, g: 0, b: 0, a: 0.23529412}
-  normalCircleColor: {r: 1, g: 1, b: 1, a: 1}
-  selectedCircleColor: {r: 0.2, g: 0.2, b: 0.2, a: 0.3137255}
   redColor: {r: 0.9, g: 0.25, b: 0.25, a: 1}
   yellowColor: {r: 0.95, g: 0.8, b: 0.2, a: 1}
   greenColor: {r: 0.25, g: 0.8, b: 0.35, a: 1}
@@ -306,7 +305,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 0}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1

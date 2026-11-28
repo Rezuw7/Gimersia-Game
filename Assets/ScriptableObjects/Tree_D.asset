@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
   itemName: Vetiver
   category: 0
-  icon: {fileID: 0}
+  icon: {fileID: 1776547562162678616, guid: c22c3694a021d9c4ab22530b5af59090, type: 3}
   merah: 0
   kuning: 0
   hijau: 0

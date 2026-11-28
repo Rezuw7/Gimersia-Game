@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
   itemName: Sekam Bakar
   category: 2
-  icon: {fileID: 0}
+  icon: {fileID: 3176361387988560577, guid: 41fc7936db05c9b4ca707b2e1226427c, type: 3}
   merah: 2
   kuning: 2
   hijau: -1

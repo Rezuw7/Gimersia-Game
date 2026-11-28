@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
   itemName: Kompos Daun
   category: 2
-  icon: {fileID: 0}
-  merah: 0
+  icon: {fileID: 4761992797396401440, guid: d1448e011b7dc6243a4684768a703d06, type: 3}
+  merah: 1
   kuning: 1
-  hijau: 4
+  hijau: 2

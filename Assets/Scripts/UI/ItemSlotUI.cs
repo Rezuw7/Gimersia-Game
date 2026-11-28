@@ -18,10 +18,9 @@ public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     [SerializeField] private GameObject statPipPrefab;
 
     [Header("Warna Status Pilihan")]
-    [SerializeField] private Color normalCardColor = new Color(0.85f, 0.85f, 0.85f, 1f);
-    [SerializeField] private Color selectedCardColor = new Color(0.65f, 0.9f, 0.7f, 1f);
-    [SerializeField] private Color normalCircleColor = Color.white;
-    [SerializeField] private Color selectedCircleColor = new Color(0.2f, 0.2f, 0.2f, 1f);
+    [SerializeField] private Color normalCardColor = new Color(0.85f, 0.85f, 0.85f, 0f);
+    [SerializeField] private Color hoverCardColor = new Color(0.75f, 0.72f, 0.65f, 0.35f);
+    [SerializeField] private Color selectedCardColor = new Color(0.65f, 0.9f, 0.7f, 0.6f);
 
     [Header("Warna Kapsul Stats")]
     [SerializeField] private Color redColor = new Color(0.9f, 0.25f, 0.25f);
@@ -30,6 +29,8 @@ public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     private LoadoutItemSO itemData;
     private LoadoutManager manager;
+    private bool isSelected;
+    private bool isHovered;
 
     public LoadoutItemSO ItemData => itemData;
 
@@ -42,7 +43,10 @@ public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             nameText.text = data.itemName;
 
         if (circleIcon != null && data.icon != null)
+        {
             circleIcon.sprite = data.icon;
+            circleIcon.color = Color.white;
+        }
 
         foreach (Transform child in statsContainer)
             Destroy(child.gameObject);
@@ -54,6 +58,7 @@ public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         selectButton.onClick.RemoveAllListeners();
         selectButton.onClick.AddListener(() => manager.OnItemClicked(this));
 
+        isHovered = false;
         SetSelectedVisual(false);
     }
 
@@ -84,29 +89,50 @@ public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         }
     }
 
-    public void SetSelectedVisual(bool isSelected)
+    public void SetSelectedVisual(bool selected)
     {
-        if (cardBackground != null)
-            cardBackground.color = isSelected ? selectedCardColor : normalCardColor;
+        isSelected = selected;
+        UpdateCardVisual();
 
         if (circleIcon != null)
-            circleIcon.color = isSelected ? selectedCircleColor : normalCircleColor;
+            circleIcon.color = Color.white;
+    }
+
+    private void UpdateCardVisual()
+    {
+        if (cardBackground == null) return;
+
+        if (isSelected)
+            cardBackground.color = selectedCardColor;
+        else if (isHovered)
+            cardBackground.color = hoverCardColor;
+        else
+            cardBackground.color = normalCardColor;
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        isHovered = true;
+        UpdateCardVisual();
+
         if (manager != null)
             manager.OnItemHoverEnter(this);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
+        isHovered = false;
+        UpdateCardVisual();
+
         if (manager != null)
             manager.OnItemHoverExit(this);
     }
 
     private void OnDisable()
     {
+        isHovered = false;
+        UpdateCardVisual();
+
         if (manager != null)
             manager.OnItemHoverExit(this);
     }

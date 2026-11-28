@@ -15,6 +15,6 @@ MonoBehaviour:
   itemName: 
   category: 3
   icon: {fileID: 0}
-  merah: 2
-  kuning: 0
-  hijau: 0
+  merah: 0
+  kuning: -1
+  hijau: 3

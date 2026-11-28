@@ -1504,6 +1504,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dd6f891be2dcb0d48a7434482db924f2, type: 2}
   - {fileID: 11400000, guid: 7cdd7fa5ae6281149ad5ed747ebfa8a2, type: 2}
   - {fileID: 11400000, guid: e59dab0fefe988f40876bf4402803c76, type: 2}
+  - {fileID: 11400000, guid: 7a815353d234c6e4fac6e1d88f6582c8, type: 2}
+  - {fileID: 11400000, guid: b1fbff30a4c270b418c554d67e2beffd, type: 2}
   itemSlotPrefab: {fileID: -7556166565473949339, guid: 9ed8e529199d07f42bb1ef0f14ad8818, type: 3}
   targetSlotPrefab: {fileID: 2390313205429395381, guid: f29b26e807ed3e844b013886c3aa0849, type: 3}
   treeListContainer: {fileID: 932776795}
