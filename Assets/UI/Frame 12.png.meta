@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 49780055e9d4b7e4a97d48076614d1ef
+guid: fba69566ee9c9424eb886b0a66f83ad4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1249493688603447935
-    second: kotak kosong volume_0
+      213: 4966447026822845920
+    second: Frame 12_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: kotak kosong volume_0
+      name: Frame 12_0
       rect:
         serializedVersion: 2
-        x: 279
-        y: 619
-        width: 682
-        height: 62
+        x: 0
+        y: 0
+        width: 1920
+        height: 1086
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f721d42c3e7175110800000000000000
-      internalID: 1249493688603447935
+      spriteID: 0e5129de14d5ce440800000000000000
+      internalID: 4966447026822845920
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      kotak kosong volume_0: 1249493688603447935
+      Frame 12_0: 4966447026822845920
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
