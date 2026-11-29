@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 864480dd49993354caf33e3526263b36, type: 3}
   m_Name: Item_E
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
-  itemName: 
+  itemName: Biochar
   category: 3
-  icon: {fileID: 0}
+  icon: {fileID: 9129827018944908757, guid: f84509a71dfd68e45b08e0db5fd08e2a, type: 3}
   merah: 1
   kuning: 1
   hijau: 1

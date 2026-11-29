@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 864480dd49993354caf33e3526263b36, type: 3}
   m_Name: Item_C
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
-  itemName: 
+  itemName: Hydrogel
   category: 3
-  icon: {fileID: 0}
+  icon: {fileID: -842630295963935486, guid: cb7acaee33c3ffd4baefa466312de1cf, type: 3}
   merah: 0
   kuning: -1
   hijau: 3

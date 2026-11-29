@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
@@ -9,12 +8,15 @@ public class MainMenuController : MonoBehaviour
     [Header("Panels")]
     [SerializeField] private GameObject menuButtons;
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameObject creditPanel;
 
     [Header("Buttons")]
     [SerializeField] private Button startButton;
     [SerializeField] private Button settingsButton;
+    [SerializeField] private Button creditButton;
     [SerializeField] private Button exitButton;
     [SerializeField] private Button backButton;
+    [SerializeField] private Button creditBackButton;
 
     [Header("Audio")]
     [SerializeField] private AudioMixer audioMixer;
@@ -33,31 +35,33 @@ public class MainMenuController : MonoBehaviour
 
     private void Awake()
     {
-        // Tampilan awal
-        menuButtons.SetActive(true);
-        settingsPanel.SetActive(false);
+        if (menuButtons != null)
+            menuButtons.SetActive(true);
 
-        // Menghubungkan tombol
+        if (settingsPanel != null)
+            settingsPanel.SetActive(false);
+
+        if (creditPanel != null)
+            creditPanel.SetActive(false);
+
         startButton.onClick.AddListener(StartGame);
         settingsButton.onClick.AddListener(OpenSettings);
         exitButton.onClick.AddListener(ExitGame);
         backButton.onClick.AddListener(CloseSettings);
 
-        // Mengambil volume yang pernah disimpan
-        musicVolumeSlider.value =
-            PlayerPrefs.GetFloat(MUSIC_KEY, 1f);
+        if (creditButton != null)
+            creditButton.onClick.AddListener(OpenCredit);
 
-        sfxVolumeSlider.value =
-            PlayerPrefs.GetFloat(SFX_KEY, 1f);
+        if (creditBackButton != null)
+            creditBackButton.onClick.AddListener(CloseCredit);
 
-        // Menghubungkan slider dengan fungsi
+        musicVolumeSlider.value = PlayerPrefs.GetFloat(MUSIC_KEY, 1f);
+        sfxVolumeSlider.value = PlayerPrefs.GetFloat(SFX_KEY, 1f);
+
         musicVolumeSlider.onValueChanged.AddListener(SetMusicVolume);
         sfxVolumeSlider.onValueChanged.AddListener(SetSFXVolume);
 
-        // Mengambil pengaturan fullscreen
-        bool fullscreen =
-            PlayerPrefs.GetInt(FULLSCREEN_KEY, 1) == 1;
-
+        bool fullscreen = PlayerPrefs.GetInt(FULLSCREEN_KEY, 1) == 1;
         fullscreenToggle.isOn = fullscreen;
         fullscreenToggle.onValueChanged.AddListener(SetFullscreen);
     }
@@ -67,7 +71,7 @@ public class MainMenuController : MonoBehaviour
         SetMusicVolume(musicVolumeSlider.value);
         SetSFXVolume(sfxVolumeSlider.value);
 
-        Screen.fullScreen = fullscreenToggle.isOn;
+        ApplyDisplayMode(fullscreenToggle.isOn);
     }
 
     private void StartGame()
@@ -77,20 +81,40 @@ public class MainMenuController : MonoBehaviour
 
     private void OpenSettings()
     {
-        menuButtons.SetActive(false);
+        if (creditPanel != null)
+            creditPanel.SetActive(false);
+
         settingsPanel.SetActive(true);
     }
 
     private void CloseSettings()
     {
         settingsPanel.SetActive(false);
-        menuButtons.SetActive(true);
+    }
+
+    private void OpenCredit()
+    {
+        if (settingsPanel != null)
+            settingsPanel.SetActive(false);
+
+        if (creditPanel != null)
+            creditPanel.SetActive(true);
+    }
+
+    private void CloseCredit()
+    {
+        if (creditPanel != null)
+            creditPanel.SetActive(false);
     }
 
     private void ExitGame()
     {
         PlayerPrefs.Save();
         Application.Quit();
+
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
     }
 
     private void SetMusicVolume(float value)
@@ -116,20 +140,30 @@ public class MainMenuController : MonoBehaviour
 
         if (!audioMixer.SetFloat(parameter, decibels))
         {
-            Debug.LogWarning(
-                "Audio Mixer parameter belum ditemukan: " + parameter
-            );
+            Debug.LogWarning("Audio Mixer parameter belum ditemukan: " + parameter);
         }
     }
 
     private void SetFullscreen(bool isFullscreen)
     {
-        Screen.fullScreen = isFullscreen;
+        ApplyDisplayMode(isFullscreen);
 
         PlayerPrefs.SetInt(
             FULLSCREEN_KEY,
             isFullscreen ? 1 : 0
         );
+    }
+
+    private void ApplyDisplayMode(bool isFullscreen)
+    {
+        if (isFullscreen)
+        {
+            Screen.SetResolution(Display.main.systemWidth, Display.main.systemHeight, FullScreenMode.FullScreenWindow);
+        }
+        else
+        {
+            Screen.SetResolution(1280, 720, FullScreenMode.Windowed);
+        }
     }
 
     private void OnApplicationQuit()
