@@ -9,25 +9,43 @@ public class SceneTransitionPoint : MonoBehaviour
     [SerializeField] private string targetSceneName;
     [SerializeField] private string spawnPointInTargetScene;
 
+    [Header("Mission Requirement")]
+    [SerializeField] private bool requireMissionAccepted;
+
     [Header("Interaction UI")]
     [SerializeField] private GameObject prompt;
     [SerializeField] private TMP_Text promptText;
     [SerializeField] private string promptMessage = "Interact";
 
+    [Header("Optional Objective Indicator")]
+    [SerializeField] private ObjectiveArrow objectiveArrow;
+
     private bool playerInRange;
     private bool ignoreUntilExit;
 
+    private bool IsTransitionUnlocked =>
+        !requireMissionAccepted || GameProgress.HasTalkedToKarto;
+
     private void Start()
     {
-        if (prompt != null)
-            prompt.SetActive(false);
+        HidePrompt();
     }
 
     private void Update()
     {
-        if (!playerInRange || ignoreUntilExit) return;
+        if (!playerInRange || ignoreUntilExit || !IsTransitionUnlocked)
+        {
+            HidePrompt();
+            return;
+        }
 
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        ShowPrompt();
+
+        if (objectiveArrow != null)
+            objectiveArrow.gameObject.SetActive(false);
+
+        if (Keyboard.current != null &&
+            Keyboard.current.eKey.wasPressedThisFrame)
         {
             if (!string.IsNullOrEmpty(targetSceneName))
             {
@@ -39,35 +57,52 @@ public class SceneTransitionPoint : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag("Player")) return;
+        if (!other.CompareTag("Player"))
+            return;
 
-        // Abaikan sentuhan pertama jika Player spawn di dalam area trigger
         if (Time.timeSinceLevelLoad < 0.1f)
         {
             ignoreUntilExit = true;
             playerInRange = false;
+            HidePrompt();
             return;
         }
 
-        if (ignoreUntilExit) return;
+        if (ignoreUntilExit)
+            return;
 
         playerInRange = true;
-
-        if (promptText != null)
-            promptText.text = promptMessage;
-
-        if (prompt != null)
-            prompt.SetActive(true);
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (!other.CompareTag("Player")) return;
+        if (!other.CompareTag("Player"))
+            return;
 
         ignoreUntilExit = false;
         playerInRange = false;
 
-        if (prompt != null)
+        HidePrompt();
+
+        if (objectiveArrow != null && IsTransitionUnlocked)
+        {
+            objectiveArrow.gameObject.SetActive(true);
+            objectiveArrow.RefreshVisibilityState();
+        }
+    }
+
+    private void ShowPrompt()
+    {
+        if (promptText != null)
+            promptText.text = promptMessage;
+
+        if (prompt != null && !prompt.activeSelf)
+            prompt.SetActive(true);
+    }
+
+    private void HidePrompt()
+    {
+        if (prompt != null && prompt.activeSelf)
             prompt.SetActive(false);
     }
 }
