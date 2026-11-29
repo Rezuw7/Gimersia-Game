@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 864480dd49993354caf33e3526263b36, type: 3}
   m_Name: Item_A
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutItemSO
-  itemName: 
+  itemName: 'Kapur Dolomit '
   category: 3
-  icon: {fileID: 0}
+  icon: {fileID: -7391875027094629501, guid: b8b668051b72dd34fb022cf926642693, type: 3}
   merah: 2
   kuning: 0
   hijau: -1
