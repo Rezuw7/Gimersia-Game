@@ -7,9 +7,12 @@ using TMPro;
 public class LoadoutManager : MonoBehaviour
 {
     [Header("Target Misi Saat Ini")]
-    [Range(1, 5)][SerializeField] private int targetRed = 4;
-    [Range(1, 5)][SerializeField] private int targetYellow = 3;
-    [Range(1, 5)][SerializeField] private int targetGreen = 2;
+    [SerializeField] private bool randomizeTargetOnStart = true;
+    [Range(0, 4)][SerializeField] private int maxTargetPerColor = 4;
+    [SerializeField] private int minTotalTarget = 6;
+    [Range(0, 5)][SerializeField] private int targetRed = 4;
+    [Range(0, 5)][SerializeField] private int targetYellow = 3;
+    [Range(0, 5)][SerializeField] private int targetGreen = 2;
 
     [Header("Visual Pot di Meja (a=Kosong, b=Pohon, c=Pupuk, d=Pohon+Pupuk | 1=Kering, 2=Basah)")]
     [SerializeField] private Image potDisplayImage;
@@ -97,6 +100,9 @@ public class LoadoutManager : MonoBehaviour
         if (feedbackText != null)
             feedbackText.text = "";
 
+        if (randomizeTargetOnStart)
+            RandomizeTargets();
+
         SetupTabsAndSubmit();
         SetupTargetBars();
         PopulateAllCategories();
@@ -104,6 +110,26 @@ public class LoadoutManager : MonoBehaviour
 
         Canvas.ForceUpdateCanvases();
         SwitchTab(0);
+    }
+
+    private void RandomizeTargets()
+    {
+        targetRed = Random.Range(0, maxTargetPerColor + 1);
+        targetYellow = Random.Range(0, maxTargetPerColor + 1);
+        targetGreen = Random.Range(0, maxTargetPerColor + 1);
+
+        int maxPossibleTotal = maxTargetPerColor * 3;
+        int clampedMinTotal = Mathf.Clamp(minTotalTarget, 1, maxPossibleTotal);
+
+        int guard = 0;
+        while ((targetRed + targetYellow + targetGreen) < clampedMinTotal && guard < 30)
+        {
+            guard++;
+            int pick = Random.Range(0, 3);
+            if (pick == 0 && targetRed < maxTargetPerColor) targetRed++;
+            else if (pick == 1 && targetYellow < maxTargetPerColor) targetYellow++;
+            else if (pick == 2 && targetGreen < maxTargetPerColor) targetGreen++;
+        }
     }
 
     private void Update()
