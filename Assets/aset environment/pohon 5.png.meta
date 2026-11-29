@@ -54,7 +54,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 1000
+  spritePixelsToUnits: 500
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -103,42 +103,24 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pohon 5_0
-      rect:
-        serializedVersion: 2
-        x: 731
-        y: 1415
-        width: 40
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 387d1506d9d41eb20800000000000000
-      internalID: 3161893751711979395
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: pohon 5_1
       rect:
         serializedVersion: 2
         x: 779
-        y: 562
+        y: 569
         width: 1563
         height: 2037
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: -100.5, y: -1009.5}
+        - {x: 115.5, y: -992.5}
+        - {x: 79.5, y: -906.5}
+        - {x: -84.5, y: -915.5}
+      tessellationDetail: 0
       bones: []
       spriteID: 40dd78ec42e265070800000000000000
       internalID: 8094708115863756036
@@ -150,7 +132,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f748d88693c6f404cb633160222e8e1a
     internalID: 0
     vertices: []
     indices: 
@@ -162,6 +144,8 @@ TextureImporter:
     nameFileIdTable:
       pohon 5_0: 3161893751711979395
       pohon 5_1: 8094708115863756036
+      pohon 5_2: -38698572
+      pohon 5_3: 130816155
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
